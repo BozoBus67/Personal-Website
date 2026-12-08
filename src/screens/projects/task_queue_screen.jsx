@@ -51,23 +51,16 @@ function Dashboard_Section() {
   })
 
   return (
-    <>
-      <p style={para_style()}>
-        Go + Redis task queue with priority scheduling, rate limiting, concurrency gates,
-        exponential backoff, and a dead-letter queue. Monitored by Prometheus and Grafana
-        on Fly.io.{' '}
-        <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer" style={link_style()}>
-          Open dashboard
-        </a>
-      </p>
-      <div style={{ 'margin-top': '12px', display: 'flex', 'align-items': 'center' }}>
-        <button style={button_style()} onClick={send_demo_tasks}>
-          Send demo tasks
-        </button>
-        <span style={{ 'font-size': '14px', color: t().name === 'light' ? '#666' : '#aaa' }}>
-          {status()}
-        </span>
-      </div>
-    </>
+    <div style={{ display: 'flex', 'align-items': 'center', gap: '16px' }}>
+      <a href={DASHBOARD_URL} target="_blank" rel="noopener noreferrer" style={link_style()}>
+        Open dashboard
+      </a>
+      <button style={button_style()} onClick={send_demo_tasks}>
+        Send demo tasks
+      </button>
+      <span style={{ 'font-size': '14px', color: t().name === 'light' ? '#666' : '#aaa' }}>
+        {status()}
+      </span>
+    </div>
   )
 }
