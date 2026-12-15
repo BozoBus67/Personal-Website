@@ -1,17 +1,25 @@
 import { createSignal, createEffect, createRoot } from 'solid-js'
 
-const THEME_STORAGE_KEY = 'theme'
+const SETTINGS_KEY = 'settings'
 
-const get_initial_theme = () => {
-  if (typeof localStorage !== 'undefined') {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY)
-    if (saved === 'dark' || saved === 'light') return saved
+const load_settings = () => {
+  if (typeof localStorage === 'undefined') return {}
+  try {
+    const parsed = JSON.parse(localStorage.getItem(SETTINGS_KEY))
+    return parsed && typeof parsed === 'object' ? parsed : {}
+  } catch {
+    return {}
   }
+}
+
+const get_default_theme = () => {
   if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
     if (window.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark'
   }
   return 'light'
 }
+
+const saved = load_settings()
 
 export const themes = {
   light: {
@@ -46,68 +54,39 @@ export const themes = {
   },
 }
 
-export const [themeName, setThemeName] = createSignal(get_initial_theme())
+export const [themeName, setThemeName] = createSignal(saved.theme ?? get_default_theme())
+export const [show_bg_everywhere, set_show_bg_everywhere] = createSignal(saved.show_bg_everywhere ?? false)
+export const [show_help_page, set_show_help_page] = createSignal(saved.show_help_page ?? false)
+export const [show_all_contacts, set_show_all_contacts] = createSignal(saved.show_all_contacts ?? false)
+export const [accordion_mode, set_accordion_mode] = createSignal(saved.accordion_mode ?? true)
+const [disclosures, set_disclosures] = createSignal(saved.disclosures ?? {})
+
+createRoot(() => {
+  createEffect(() => {
+    if (typeof localStorage === 'undefined') return
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+      theme: themeName(),
+      show_bg_everywhere: show_bg_everywhere(),
+      show_help_page: show_help_page(),
+      show_all_contacts: show_all_contacts(),
+      accordion_mode: accordion_mode(),
+      disclosures: disclosures(),
+    }))
+  })
+})
 
 export const useTheme = () => themes[themeName()]
 
 export const toggleTheme = () =>
-  setThemeName((n) => {
-    const next = n === 'light' ? 'dark' : 'light'
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(THEME_STORAGE_KEY, next)
-    }
-    return next
-  })
+  setThemeName((n) => (n === 'light' ? 'dark' : 'light'))
 
 export const PATHS_WITH_BG = new Set(['/', '/contact', '/help'])
-
-const SHOW_BG_EVERYWHERE_KEY = 'show_bg_everywhere'
-
-const get_initial_show_bg_everywhere = () => {
-  if (typeof localStorage === 'undefined') return false
-  return localStorage.getItem(SHOW_BG_EVERYWHERE_KEY) === 'true'
-}
-
-export const [show_bg_everywhere, set_show_bg_everywhere] =
-  createSignal(get_initial_show_bg_everywhere())
-
-createRoot(() => {
-  createEffect(() => {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(SHOW_BG_EVERYWHERE_KEY, String(show_bg_everywhere()))
-    }
-  })
-})
 
 export const [menu_open, set_menu_open] = createSignal(true)
 
 export const [sidebar_width, set_sidebar_width] = createSignal(260)
 
 export const [sidebar_scroll, set_sidebar_scroll] = createSignal(0)
-
-const DISCLOSURES_STORAGE_KEY = 'disclosures'
-
-const get_initial_disclosures = () => {
-  if (typeof localStorage === 'undefined') return {}
-  try {
-    const parsed = JSON.parse(localStorage.getItem(DISCLOSURES_STORAGE_KEY))
-    return parsed && typeof parsed === 'object' ? parsed : {}
-  } catch {
-    return {}
-  }
-}
-
-const [disclosures, set_disclosures] = createSignal(get_initial_disclosures())
-
-createRoot(() => {
-  createEffect(() => {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem(DISCLOSURES_STORAGE_KEY, JSON.stringify(disclosures()))
-    }
-  })
-})
-
-export const [accordion_mode, set_accordion_mode] = createSignal(true)
 
 export const is_disclosure_open = (key) => disclosures()[key] ?? false
 

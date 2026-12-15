@@ -1,5 +1,6 @@
-import { useTheme } from '../shared/constants'
+import { useTheme, show_all_contacts } from '../shared/constants'
 import { Screen_Layout } from '../shared/utility_components'
+import { Show } from 'solid-js'
 
 function Contact_Item(props) {
   const t = useTheme
@@ -42,11 +43,13 @@ function Contact_Contents() {
         'text-align': 'center',
       }}
     >
-      <Contact_Item
-        label="Personal Email"
-        value="666handsomeguy999@gmail.com"
-      />
-      <Contact_Item label="Discord" value="thehandsomeguy67410" />
+      <Show when={show_all_contacts()}>
+        <Contact_Item
+          label="Personal Email"
+          value="666handsomeguy999@gmail.com"
+        />
+        <Contact_Item label="Discord" value="thehandsomeguy67410" />
+      </Show>
       <Contact_Item
         label="School / Work Email"
         value="k93wang@uwaterloo.ca"

@@ -19,6 +19,7 @@ import {
   set_sidebar_scroll,
   is_disclosure_open,
   toggle_disclosure,
+  show_help_page,
 } from './constants'
 import sun from '../assets/light_dark_toggle_switch/sun.png'
 import moon from '../assets/light_dark_toggle_switch/moon.png'
@@ -318,13 +319,15 @@ export function Sidebar(props) {
       }}
     >
       <For each={SECTIONS}>
-        {(section) =>
-          section.children ? (
-            <Sidebar_Disclosure section={section} />
-          ) : (
-            <Sidebar_Link section={section} />
-          )
-        }
+        {(section) => (
+          <Show when={section.path !== '/help' || show_help_page()}>
+            {section.children ? (
+              <Sidebar_Disclosure section={section} />
+            ) : (
+              <Sidebar_Link section={section} />
+            )}
+          </Show>
+        )}
       </For>
     </nav>
   )

@@ -8,6 +8,10 @@ import {
   toggleTheme,
   show_bg_everywhere,
   set_show_bg_everywhere,
+  show_help_page,
+  set_show_help_page,
+  show_all_contacts,
+  set_show_all_contacts,
 } from '../shared/constants'
 import { Screen_Layout, Page_Title } from '../shared/utility_components'
 
@@ -110,6 +114,42 @@ export function Settings_Screen() {
             (home, contact, and help always show it)
           </span>
         </span>
+      </label>
+      <label
+        style={{
+          display: 'flex',
+          'align-items': 'center',
+          gap: '0.6rem',
+          color: t().text_h,
+          cursor: 'pointer',
+          'margin-top': '0.5rem',
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={show_help_page()}
+          onChange={(e) => set_show_help_page(e.currentTarget.checked)}
+          style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer' }}
+        />
+        <span>Show help page</span>
+      </label>
+      <label
+        style={{
+          display: 'flex',
+          'align-items': 'center',
+          gap: '0.6rem',
+          color: t().text_h,
+          cursor: 'pointer',
+          'margin-top': '0.5rem',
+        }}
+      >
+        <input
+          type="checkbox"
+          checked={show_all_contacts()}
+          onChange={(e) => set_show_all_contacts(e.currentTarget.checked)}
+          style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer' }}
+        />
+        <span>Show all contact info</span>
       </label>
     </Screen_Layout>
   )
