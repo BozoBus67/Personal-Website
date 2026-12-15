@@ -127,11 +127,11 @@ export function Settings_Screen() {
       >
         <input
           type="checkbox"
-          checked={show_help_page()}
-          onChange={(e) => set_show_help_page(e.currentTarget.checked)}
+          checked={show_all_contacts()}
+          onChange={(e) => set_show_all_contacts(e.currentTarget.checked)}
           style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer' }}
         />
-        <span>Show help page</span>
+        <span>Show all contact info</span>
       </label>
       <label
         style={{
@@ -145,11 +145,11 @@ export function Settings_Screen() {
       >
         <input
           type="checkbox"
-          checked={show_all_contacts()}
-          onChange={(e) => set_show_all_contacts(e.currentTarget.checked)}
+          checked={show_help_page()}
+          onChange={(e) => set_show_help_page(e.currentTarget.checked)}
           style={{ width: '1.1rem', height: '1.1rem', cursor: 'pointer' }}
         />
-        <span>Show all contact info</span>
+        <span>Show help page</span>
       </label>
     </Screen_Layout>
   )
