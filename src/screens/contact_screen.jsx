@@ -51,7 +51,11 @@ function Contact_Contents() {
         <Contact_Item label="Discord" value="thehandsomeguy67410" />
       </Show>
       <Contact_Item
-        label="School / Work Email"
+        label="Work Email"
+        value="kevinwang283@gmail.com"
+      />
+      <Contact_Item
+        label="School Email"
         value="k93wang@uwaterloo.ca"
       />
     </div>
