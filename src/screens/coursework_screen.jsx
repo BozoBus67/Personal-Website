@@ -94,19 +94,29 @@ function WindowIcon(s) {
   )
 }
 
-function ScatterIcon(s) {
+function RandomWalkIcon(s, bg) {
   return (
-    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-width="2" stroke-linecap="round">
-      <ellipse cx="50" cy="50" rx="38" ry="34" stroke-dasharray="5 4" />
-      <circle cx="32" cy="38" r="3.5" fill={s} stroke="none" />
-      <circle cx="55" cy="28" r="3.5" fill={s} stroke="none" />
-      <circle cx="68" cy="48" r="3.5" fill={s} stroke="none" />
-      <circle cx="38" cy="58" r="3.5" fill={s} stroke="none" />
-      <circle cx="62" cy="66" r="3.5" fill={s} stroke="none" />
-      <circle cx="28" cy="55" r="3" fill={s} stroke="none" />
-      <circle cx="50" cy="46" r="3" fill={s} stroke="none" />
-      <circle cx="72" cy="35" r="3" fill={s} stroke="none" />
-      <circle cx="45" cy="70" r="3" fill={s} stroke="none" />
+    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round">
+      <line x1="20" y1="25" x2="50" y2="12" stroke-width="1.5" />
+      <line x1="50" y1="12" x2="80" y2="25" stroke-width="1.5" />
+      <line x1="20" y1="25" x2="30" y2="55" stroke-width="1.5" />
+      <line x1="80" y1="25" x2="70" y2="55" stroke-width="1.5" />
+      <line x1="30" y1="55" x2="70" y2="55" stroke-width="1.5" />
+      <line x1="30" y1="55" x2="50" y2="85" stroke-width="1.5" />
+      <line x1="70" y1="55" x2="50" y2="85" stroke-width="1.5" />
+      <line x1="50" y1="12" x2="30" y2="55" stroke-width="1.5" />
+      <line x1="50" y1="12" x2="70" y2="55" stroke-width="1.5" />
+      <line x1="20" y1="25" x2="70" y2="55" stroke-width="1.5" />
+      <line x1="80" y1="25" x2="50" y2="12" stroke-width="3.5" />
+      <line x1="50" y1="12" x2="30" y2="55" stroke-width="3.5" />
+      <line x1="30" y1="55" x2="70" y2="55" stroke-width="3.5" />
+      <line x1="70" y1="55" x2="50" y2="85" stroke-width="3.5" />
+      <circle cx="20" cy="25" r="6" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="12" r="6" fill={bg} stroke-width="2.5" />
+      <circle cx="80" cy="25" r="6" fill={bg} stroke-width="2.5" />
+      <circle cx="30" cy="55" r="6" fill={bg} stroke-width="2.5" />
+      <circle cx="70" cy="55" r="6" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="85" r="6" fill={bg} stroke-width="2.5" />
     </svg>
   )
 }
@@ -204,12 +214,12 @@ const courses = [
     title: 'CS466: Algorithms 2',
     href: 'https://cs.uwaterloo.ca/~lapchi/cs466-2026/',
     blurb: 'We studied various randomized algorithms and probabilistic methods, basic spectral graph theory, and approximation algorithms via linear program relaxations. Sublinear algorithms, streaming algorithms, and the multiplicative weights update method were also explored.',
-    icon: ScatterIcon,
+    icon: RandomWalkIcon,
   },
   {
     title: 'CS480: Introduction to Machine Learning',
     href: 'https://cs.uwaterloo.ca/~y328yu/teaching/480/',
-    blurb: 'We studied classical methods such as gradient boosting, as well as modern architectures such as LLMs, Diffusion, and Flows (but not flow matching itself). At the end, we briefly covered trustworthy ML (robustness, fairness, privacy, valuation, and causality).',
+    blurb: 'We studied classical methods such as gradient boosting, as well as modern architectures such as LLMs, Diffusion, and Normalizing Flows. At the end, we briefly covered trustworthy ML (robustness, fairness, privacy, valuation, and causality).',
     icon: NeuralNetIcon,
   },
   {
