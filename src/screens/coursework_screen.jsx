@@ -40,14 +40,25 @@ function ClassIcon(s) {
   )
 }
 
-function BarsIcon(s) {
+function MaxFlowIcon(s, bg) {
   return (
-    <svg viewBox="0 0 100 100" width="140" height="140">
-      <rect x="10" y="68" width="12" height="22" rx="2" fill={s} />
-      <rect x="28" y="52" width="12" height="38" rx="2" fill={s} />
-      <rect x="46" y="38" width="12" height="52" rx="2" fill={s} />
-      <rect x="64" y="25" width="12" height="65" rx="2" fill={s} />
-      <rect x="82" y="12" width="12" height="78" rx="2" fill={s} />
+    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round" stroke-linejoin="round">
+      <line x1="15" y1="50" x2="50" y2="18" stroke-width="3.5" />
+      <line x1="50" y1="18" x2="85" y2="50" stroke-width="3.5" />
+      <line x1="15" y1="50" x2="50" y2="82" stroke-width="1.5" />
+      <line x1="50" y1="82" x2="85" y2="50" stroke-width="1.5" />
+      <line x1="50" y1="18" x2="50" y2="82" stroke-width="1.5" stroke-dasharray="4 3" />
+      <text x="26" y="29" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">3</text>
+      <text x="68" y="29" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">3</text>
+      <text x="24" y="74" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">2</text>
+      <text x="66" y="74" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">2</text>
+      <text x="53" y="52" fill={s} font-size="9" font-weight="600" font-family="sans-serif" stroke="none">1</text>
+      <circle cx="15" cy="50" r="9" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="18" r="7" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="82" r="7" fill={bg} stroke-width="2.5" />
+      <circle cx="85" cy="50" r="9" fill={bg} stroke-width="2.5" />
+      <text x="15" y="54" text-anchor="middle" fill={s} font-size="12" font-weight="700" font-family="sans-serif" stroke="none">s</text>
+      <text x="85" y="54" text-anchor="middle" fill={s} font-size="12" font-weight="700" font-family="sans-serif" stroke="none">t</text>
     </svg>
   )
 }
@@ -90,22 +101,19 @@ function WindowIcon(s) {
   )
 }
 
-function NetworkIcon(s, bg) {
+function ScatterIcon(s) {
   return (
     <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-width="2" stroke-linecap="round">
-      <line x1="50" y1="15" x2="20" y2="42" />
-      <line x1="50" y1="15" x2="80" y2="42" />
-      <line x1="20" y1="42" x2="80" y2="42" />
-      <line x1="20" y1="42" x2="35" y2="78" />
-      <line x1="80" y1="42" x2="65" y2="78" />
-      <line x1="35" y1="78" x2="65" y2="78" />
-      <line x1="50" y1="15" x2="35" y2="78" />
-      <line x1="50" y1="15" x2="65" y2="78" />
-      <circle cx="50" cy="15" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="20" cy="42" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="80" cy="42" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="35" cy="78" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="65" cy="78" r="7" fill={bg} stroke-width="2.5" />
+      <ellipse cx="50" cy="50" rx="38" ry="34" stroke-dasharray="5 4" />
+      <circle cx="32" cy="38" r="3.5" fill={s} stroke="none" />
+      <circle cx="55" cy="28" r="3.5" fill={s} stroke="none" />
+      <circle cx="68" cy="48" r="3.5" fill={s} stroke="none" />
+      <circle cx="38" cy="58" r="3.5" fill={s} stroke="none" />
+      <circle cx="62" cy="66" r="3.5" fill={s} stroke="none" />
+      <circle cx="28" cy="55" r="3" fill={s} stroke="none" />
+      <circle cx="50" cy="46" r="3" fill={s} stroke="none" />
+      <circle cx="72" cy="35" r="3" fill={s} stroke="none" />
+      <circle cx="45" cy="70" r="3" fill={s} stroke="none" />
     </svg>
   )
 }
@@ -179,7 +187,7 @@ const courses = [
     title: 'CS341: Algorithms 1',
     href: 'https://cs.uwaterloo.ca/~lapchi/cs341-2025/notes.html',
     blurb: 'A standard course on leetcode-style algorithms, including max-flow and NP-complete reductions, with a few unusually hard dynamic programming problems.',
-    icon: BarsIcon,
+    icon: MaxFlowIcon,
   },
   {
     title: 'CS346: Mobile App Development',
@@ -203,7 +211,7 @@ const courses = [
     title: 'CS466: Algorithms 2',
     href: 'https://cs.uwaterloo.ca/~lapchi/cs466-2026/',
     blurb: 'We studied various randomized algorithms and probabilistic methods, basic spectral graph theory, and approximation algorithms via linear program relaxations. Sublinear algorithms, streaming algorithms, and the multiplicative weights update method were also explored.',
-    icon: NetworkIcon,
+    icon: ScatterIcon,
   },
   {
     title: 'CS480: Introduction to Machine Learning',
