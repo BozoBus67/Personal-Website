@@ -42,23 +42,16 @@ function ClassIcon(s) {
 
 function MaxFlowIcon(s, bg) {
   return (
-    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round" stroke-linejoin="round">
-      <line x1="15" y1="50" x2="50" y2="18" stroke-width="3.5" />
-      <line x1="50" y1="18" x2="85" y2="50" stroke-width="3.5" />
-      <line x1="15" y1="50" x2="50" y2="82" stroke-width="1.5" />
-      <line x1="50" y1="82" x2="85" y2="50" stroke-width="1.5" />
-      <line x1="50" y1="18" x2="50" y2="82" stroke-width="1.5" stroke-dasharray="4 3" />
-      <text x="26" y="29" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">3</text>
-      <text x="68" y="29" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">3</text>
-      <text x="24" y="74" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">2</text>
-      <text x="66" y="74" fill={s} font-size="10" font-weight="600" font-family="sans-serif" stroke="none">2</text>
-      <text x="53" y="52" fill={s} font-size="9" font-weight="600" font-family="sans-serif" stroke="none">1</text>
-      <circle cx="15" cy="50" r="9" fill={bg} stroke-width="2.5" />
-      <circle cx="50" cy="18" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="50" cy="82" r="7" fill={bg} stroke-width="2.5" />
-      <circle cx="85" cy="50" r="9" fill={bg} stroke-width="2.5" />
-      <text x="15" y="54" text-anchor="middle" fill={s} font-size="12" font-weight="700" font-family="sans-serif" stroke="none">s</text>
-      <text x="85" y="54" text-anchor="middle" fill={s} font-size="12" font-weight="700" font-family="sans-serif" stroke="none">t</text>
+    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round">
+      <line x1="15" y1="50" x2="50" y2="20" stroke-width="3" />
+      <line x1="50" y1="20" x2="85" y2="50" stroke-width="3" />
+      <line x1="15" y1="50" x2="50" y2="80" stroke-width="1.5" stroke-dasharray="4 3" />
+      <line x1="50" y1="80" x2="85" y2="50" stroke-width="1.5" stroke-dasharray="4 3" />
+      <line x1="50" y1="20" x2="50" y2="80" stroke-width="1.5" stroke-dasharray="4 3" />
+      <circle cx="15" cy="50" r="7" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="20" r="7" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="80" r="7" fill={bg} stroke-width="2.5" />
+      <circle cx="85" cy="50" r="7" fill={bg} stroke-width="2.5" />
     </svg>
   )
 }
