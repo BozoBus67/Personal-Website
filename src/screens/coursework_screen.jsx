@@ -94,29 +94,21 @@ function WindowIcon(s) {
   )
 }
 
-function RandomWalkIcon(s, bg) {
+function DiceIcon(s, bg) {
   return (
-    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round">
-      <line x1="20" y1="25" x2="50" y2="12" stroke-width="1.5" />
-      <line x1="50" y1="12" x2="80" y2="25" stroke-width="1.5" />
-      <line x1="20" y1="25" x2="30" y2="55" stroke-width="1.5" />
-      <line x1="80" y1="25" x2="70" y2="55" stroke-width="1.5" />
-      <line x1="30" y1="55" x2="70" y2="55" stroke-width="1.5" />
-      <line x1="30" y1="55" x2="50" y2="85" stroke-width="1.5" />
-      <line x1="70" y1="55" x2="50" y2="85" stroke-width="1.5" />
-      <line x1="50" y1="12" x2="30" y2="55" stroke-width="1.5" />
-      <line x1="50" y1="12" x2="70" y2="55" stroke-width="1.5" />
-      <line x1="20" y1="25" x2="70" y2="55" stroke-width="1.5" />
-      <line x1="80" y1="25" x2="50" y2="12" stroke-width="3.5" />
-      <line x1="50" y1="12" x2="30" y2="55" stroke-width="3.5" />
-      <line x1="30" y1="55" x2="70" y2="55" stroke-width="3.5" />
-      <line x1="70" y1="55" x2="50" y2="85" stroke-width="3.5" />
-      <circle cx="20" cy="25" r="6" fill={bg} stroke-width="2.5" />
-      <circle cx="50" cy="12" r="6" fill={bg} stroke-width="2.5" />
-      <circle cx="80" cy="25" r="6" fill={bg} stroke-width="2.5" />
-      <circle cx="30" cy="55" r="6" fill={bg} stroke-width="2.5" />
-      <circle cx="70" cy="55" r="6" fill={bg} stroke-width="2.5" />
-      <circle cx="50" cy="85" r="6" fill={bg} stroke-width="2.5" />
+    <svg viewBox="0 0 100 100" width="140" height="140" fill="none" stroke={s} stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="15,30 50,10 85,30 50,50" fill={bg} stroke-width="2.5" />
+      <polygon points="15,30 50,50 50,90 15,70" fill={bg} stroke-width="2.5" />
+      <polygon points="85,30 50,50 50,90 85,70" fill={bg} stroke-width="2.5" />
+      <circle cx="50" cy="30" r="4" fill={s} stroke="none" />
+      <circle cx="24" cy="45" r="3.5" fill={s} stroke="none" />
+      <circle cx="41" cy="55" r="3.5" fill={s} stroke="none" />
+      <circle cx="32.5" cy="60" r="3.5" fill={s} stroke="none" />
+      <circle cx="24" cy="65" r="3.5" fill={s} stroke="none" />
+      <circle cx="41" cy="75" r="3.5" fill={s} stroke="none" />
+      <circle cx="76" cy="45" r="3.5" fill={s} stroke="none" />
+      <circle cx="67.5" cy="60" r="3.5" fill={s} stroke="none" />
+      <circle cx="59" cy="75" r="3.5" fill={s} stroke="none" />
     </svg>
   )
 }
@@ -214,7 +206,7 @@ const courses = [
     title: 'CS466: Algorithms 2',
     href: 'https://cs.uwaterloo.ca/~lapchi/cs466-2026/',
     blurb: 'We studied various randomized algorithms and probabilistic methods, basic spectral graph theory, and approximation algorithms via linear program relaxations. Sublinear algorithms, streaming algorithms, and the multiplicative weights update method were also explored.',
-    icon: RandomWalkIcon,
+    icon: DiceIcon,
   },
   {
     title: 'CS480: Introduction to Machine Learning',
